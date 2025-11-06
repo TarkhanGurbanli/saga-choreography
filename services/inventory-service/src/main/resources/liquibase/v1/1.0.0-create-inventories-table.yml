@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1.0.0-create-inventories-table
+      author: Tarkhan Gurbanli
+      changes:
+        - createTable:
+            tableName: inventories
+            columns:
+              - column:
+                  name: product_id
+                  type: varchar(50)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: product_name
+                  type: varchar(200)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: available_quantity
+                  type: int
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: reserved_quantity
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: version
+                  type: bigint
+                  constraints:
+                    nullable: true

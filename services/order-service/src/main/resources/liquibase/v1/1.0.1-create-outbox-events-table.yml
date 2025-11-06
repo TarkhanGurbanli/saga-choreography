@@ -1,0 +1,65 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1.0.1-create-outbox-events-table
+      author: Tarkhan Gurbanli
+      changes:
+        - createTable:
+            tableName: outbox_events
+            columns:
+              - column:
+                  name: event_id
+                  type: varchar(50)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: aggregate_id
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: event_type
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: payload
+                  type: TEXT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: processed
+                  type: boolean
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: processed_at
+                  type: timestamp
+                  constraints:
+                    nullable: true
+
+              - column:
+                  name: version
+                  type: bigint
+                  constraints:
+                    nullable: true
+
+        - createIndex:
+            indexName: idx_processed_created
+            tableName: outbox_events
+            columns:
+              - column:
+                  name: processed
+              - column:
+                  name: created_at
